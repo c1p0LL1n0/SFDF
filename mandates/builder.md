@@ -1,5 +1,5 @@
 Harness: OpenCode
-Model: opencode/deepseek-v4.1-flash-free
+Model: opencode/nemotron-3.5-super-vl-free
 Effort: high
 
 # Builder

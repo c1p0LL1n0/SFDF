@@ -1,5 +1,5 @@
 Harness: OpenCode
-Model: opencode/mimo-v2.6-flash-free
+Model: opencode/flint-v1.1-free
 Effort: high
 
 # Watcher
