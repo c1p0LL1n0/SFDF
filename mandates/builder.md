@@ -1,5 +1,5 @@
 Harness: OpenCode
-Model: opencode/muse-ember-1.1-free
+Model: nvidia/moonshotai/kimi-k3.1-pro
 Effort: high
 
 # Builder

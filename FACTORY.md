@@ -38,21 +38,24 @@ asks the human anything after the prompt — blockers are recorded with evidence
 
 | Seat | Handle | Harness / Model | Role in the pipeline |
 |---|---|---|---|
-| Planner | `@42viri/planner` | OpenCode / `opencode/muse-ember-1.1-free` | Lead: prompt → plan → handoffs → freeze → report. Never writes code. |
+| Planner | `@42viri/planner` | OpenCode / `nvidia/mistralai/mistral-large-4-1t-a52b` | Lead: prompt → plan → handoffs → freeze → report. Never writes code. (Started on a free OpenCode model; rotated to NVIDIA after the build closed.) |
 | Coder | `@42viri/coder` | OpenCode / `nvidia/mistralai/mistral-large-4-1t-a52b` (template) | Sole editor: builds, tests, commits, evidence. Created mid-run when the first builder seat exhausted its free quota on every model (see Failures). |
 | Reviewer | `@42viri/reviewer` | OpenCode / `nvidia/nvidia/nemotron-3.5-lightning-30b-a3b` | Primary verifier: clean build, supplied checks, own probes, verdict. Accepted all four stages. |
 | Hermes | `@42viri/hermes` | Hermes Agent (local) / Mistral Large 4 via NVIDIA NIM custom provider | Non-critical update advisor: prioritized Docker base-image and dependency update decisions. Advisory only; reserve verifier on explicit request. Moved off verification after proving too slow there. |
-| Watcher | `@42viri/watcher` | OpenCode / `opencode/flint-v1.1-free` | Seat-health monitor: free-model availability and quota evidence per seat; swaps only on confirmed quota failures. |
-| Builder | `@42viri/builder` | OpenCode / `opencode/muse-ember-1.1-free` (mandate) | Original implementation seat; quota-blocked mid-run and superseded by Coder. Remains in the room history with its mandate. |
+| Watcher | `@42viri/watcher` | OpenCode / `nvidia/nvidia/nemotron-3.5-lightning-30b-a3b` | Seat-health monitor: model availability and quota evidence per seat; swaps only on confirmed quota failures. |
+| Builder | `@42viri/builder` | OpenCode / `nvidia/moonshotai/kimi-k3.1-pro` | Original implementation seat; quota-blocked mid-run and superseded by Coder. Remains in the room history with its mandate. |
 
 Mandates in `mandates/` are deliberately generic (how the factory works, never
 what a specific problem needs) and match the instructions loaded into each
 seat; track-specific detail lives only in room handoffs.
 
-Known discrepancy, recorded in the room at the time: Coder's resumed live
-sessions reported `muse-ember-1.1-free` while its runtime template and mandate
-name the NVIDIA Mistral model. The mandate reflects the configured template;
-the discrepancy is documented here rather than hidden.
+Model-rotation note: templates alone did not change resumed live sessions
+(they kept reporting the previous free models — recorded in the room at the
+time). The fix that worked was setting the model on the room thread itself
+(`band runtime settings --host-session <room-session> --model <id>`) plus a
+runtime restart, after which fresh sessions report the NVIDIA models above.
+No seat runs an OpenCode Zen free model anymore; Hermes runs its own local
+harness on the same NVIDIA endpoint, so the band is not single-harness.
 
 ## Standing up this factory for a new problem
 
