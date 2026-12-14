@@ -1,5 +1,5 @@
 Harness: OpenCode
-Model: opencode/iceman-free
+Model: opencode/deepseek-v4.1-flash-free
 Effort: high
 
 # Builder
