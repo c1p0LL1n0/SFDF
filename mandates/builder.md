@@ -1,5 +1,5 @@
 Harness: OpenCode
-Model: opencode/hy4-flash-free
+Model: opencode/subq-savant-1.4-free
 Effort: high
 
 # Builder
