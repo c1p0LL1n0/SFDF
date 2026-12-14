@@ -1,5 +1,5 @@
 Harness: OpenCode
-Model: opencode/subq-savant-1.4-free
+Model: opencode/iceman-free
 Effort: high
 
 # Builder
