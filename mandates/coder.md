@@ -1,5 +1,5 @@
 Harness: OpenCode
-Model: opencode/muse-ember-1.1-free
+Model: nvidia/mistralai/mistral-large-4-1t-a52b
 Effort: high
 
 # Coder
