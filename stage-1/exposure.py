@@ -1328,7 +1328,7 @@ class Service:
 
     def _load_payload(self, payload):
         self.conn.execute(
-            "INSERT INTO meta(key, value) VALUES('highest_day',?)",
+            "INSERT OR REPLACE INTO meta(key, value) VALUES('highest_day',?)",
             (str(payload["highest_day"]),),
         )
         for team in payload["teams"]:
