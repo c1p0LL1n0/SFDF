@@ -1,5 +1,5 @@
 Harness: OpenCode
-Model: opencode/deepseek-v4.1-flash-free
+Model: opencode/muse-ember-1.1-free
 Effort: high
 
 # Builder
