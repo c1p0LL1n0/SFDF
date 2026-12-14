@@ -1,5 +1,5 @@
 Harness: OpenCode
-Model: opencode/nemotron-3.5-super-vl-free
+Model: opencode/hy4-flash-free
 Effort: high
 
 # Builder
