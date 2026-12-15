@@ -1,0 +1,37 @@
+name: Build stage services
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        stage: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build stage-${{ matrix.stage }} image
+        run: docker build -t exposure-stage-${{ matrix.stage }} stage-${{ matrix.stage }}
+      - name: Run stage-${{ matrix.stage }} under spec limits and probe health
+        run: |
+          docker run -d --name stage-${{ matrix.stage }} --cpus 2 --memory 3g \
+            -e PORT=8080 -p 8080:8080 exposure-stage-${{ matrix.stage }}
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8080/health; then exit 0; fi
+            sleep 2
+          done
+          echo "stage-${{ matrix.stage }} did not become healthy" >&2
+          exit 1
+      - name: Show container logs on failure
+        if: failure()
+        run: docker logs stage-${{ matrix.stage }} || true
+      - name: Cleanup
+        if: always()
+        run: docker rm -f stage-${{ matrix.stage }} || true
