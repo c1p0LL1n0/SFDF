@@ -6,6 +6,17 @@ exercised end-to-end on the Exposure track (four cumulative stages, all
 accepted below) and is described here generically enough for another team to
 stand it up for a different problem.
 
+## Room and run status
+
+- **Band room:** `Dark Factory` — `f3f8d981-2d6a-43ee-9444-0a74a7f1834f`
+- **Transcript:** `room.json` — full session export (7,518 unique messages/events; 44 human text messages and additional human participants).
+- **Status:** earlier v1 development iteration (2026-12-14/17). The room
+  transcript records owner steering, checkpoints and participant changes, so
+  this repository is kept for reference and is **not** the clean-room judged
+  submission. The final clean submission is
+  **[c1p0LL1n0/dark-factory](https://github.com/c1p0LL1n0/dark-factory)**
+  (v7: one human kickoff, four seats, no human messages after dispatch).
+
 ## Pipeline
 
 1. **Prompt.** The human posts one message in the room mentioning the lead
@@ -117,10 +128,13 @@ venv (`python -m playwright install chromium` for browser checks).
 - **Server restart** killed both the Band daemon and the Hermes gateway
   mid-verification: daemons restarted, tasks resumed from room/board state,
   verification re-dispatched cleanly.
-- **Isolated-mode host limitation**: `--repo`/isolated harness runs fail
-  pre-test on this machine (`NanoCPUs … kernel does not support CPU CFS
-  scheduler`). Recorded as evidence every stage; host `--base-url` runs against
-  manually started containers provided the claimed-stage evidence instead.
+- **Isolated-mode host limitation**: during this v1 run, `--repo`/isolated
+  harness runs without a Docker shim failed pre-test on this machine
+  (`NanoCPUs … kernel does not support CPU CFS scheduler`), and were recorded
+  as evidence; host `--base-url` runs against manually started containers
+  provided the claimed-stage evidence. A workspace Docker shim (dropping
+  `--cpus` for rootless Docker) was added later; see README for the
+  isolated-mode verification command.
 - **Latent stage-1 import defect** (meta primary-key collision on
   `POST /_test/import`, found via stage-2 evidence and fixed only in the
   stage-2 copy at the time): reopened stage-1 for a one-line fix through the
@@ -139,3 +153,8 @@ venv (`python -m playwright install chromium` for browser checks).
 - Wall time, Exposure room: first dispatch 2026-12-14 18:08Z to final freeze
   22:28Z (≈4h20m including quota waits, a server restart, and the stage-1
   defect loop). The toy rehearsal and environment setup preceded it the same day.
+
+## Related runs
+
+- **[c1p0LL1n0/dark-factory](https://github.com/c1p0LL1n0/dark-factory)** — final clean v7 submission.
+- **[c1p0LL1n0/DarkFactory](https://github.com/c1p0LL1n0/DarkFactory)** — later v2 development run with owner steering.
